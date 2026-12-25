@@ -2,7 +2,7 @@
 
 A personal or professional customer relationship manager/casual relationship manager. Track your contacts, log interactions, see analytics, and never have to worry about that data being harvested. Built as a full-stack Java application with a Vaadin frontend, a REST API, and production-grade tooling using Spring Boot architecture.
 
-[**Live demo**](https://luvd1s.onrender.com) — login with `admin` / `admin123`
+[**Live demo**](https://luvd1s.onrender.com): login with `admin` / `admin123`
 
 > The service runs on Render's free tier and sleeps after 15 minutes of inactivity. First request after a nap takes 30–60 seconds to wake up. Please be patient, I can not afford to pay for a higher tier right now.
 
@@ -10,14 +10,14 @@ A personal or professional customer relationship manager/casual relationship man
 
 ## What it does
 
-- **Contacts** — people with tags, companies, roles, birthdays, and notes
-- **Interactions** — calls, emails, meetings, coffees, and everything else, with edit/delete options
-- **Analytics** — frequency of contact over time and interaction type, with breakdowns, both globally and per-person, and a persistent reminder when a contact hasn't been interacted with after a certain timeframe.
-- **Dashboard** — stale contacts, upcoming birthdays, tag and company breakdowns
-- **AI assistant** — optional, off by default, PII-scrubbed, on-demand chat for questions like "who should I reach out to?"
-- **REST API** — CRUD over people, interactions, and tags for any external client
-- **Multi-tenant** — every user sees only their own data
-- **Debug console** — live request log, audit trail, JVM/pool metrics, Prometheus scrape endpoint
+- **Contacts**: people with tags, companies, roles, birthdays, and notes
+- **Interactions**: calls, emails, meetings, coffees, and everything else, with edit/delete options
+- **Analytics**: frequency of contact over time and interaction type, with breakdowns, both globally and per-person, and a persistent reminder when a contact hasn't been interacted with after a certain timeframe.
+- **Dashboard**: stale contacts, upcoming birthdays, tag and company breakdowns
+- **AI assistant**: optional, off by default, PII-scrubbed, on-demand chat for questions like "who should I reach out to?"
+- **REST API**: CRUD over people, interactions, and tags for any external client
+- **Multi-tenant**: every user sees only their own data
+- **Debug console**: live request log, audit trail, JVM/pool metrics, Prometheus scrape endpoint
 
 ---
 
@@ -260,7 +260,7 @@ The app boots on `http://localhost:8080`. It uses an in-memory H2 database by de
 ./mvnw verify
 ```
 
-This spins up a throwaway PostgreSQL 17 container via Testcontainers and runs the full suite against it. Nothing is left behind — the container is torn down when the JVM exits.
+This spins up a throwaway PostgreSQL 17 container via Testcontainers and runs the full suite against it. Nothing is left behind: the container is torn down when the JVM exits.
 
 ---
 
@@ -286,7 +286,7 @@ GitHub Actions runs on every push:
 1. Checkout
 2. JDK 21 setup
 3. Maven cache
-4. `./mvnw verify` — unit tests via Surefire, integration tests via Failsafe + Testcontainers
+4. `./mvnw verify`: unit tests via Surefire, integration tests via Failsafe + Testcontainers
 5. Test report upload on failure
 
 ---
@@ -295,7 +295,7 @@ GitHub Actions runs on every push:
 
 **Vaadin over a JS framework.** The entire frontend is written in Java, type-checked by the compiler, and shares the same object graph as the backend. No DTO mapping between UI and domain, no separate build system for the client. The trade-off is that Vaadin owns the HTML, which limits how far you can customize the DOM.
 
-**Two security chains, not one.** Attempting to run `/api/**` and the Vaadin UI through the same `SecurityFilterChain` produced a series of subtle bugs — CSRF redirects on API POSTs, session statelessness leaks, entry-point precedence conflicts. Splitting them is the pattern Vaadin's own docs recommend for hybrid apps. It costs one `@Order` annotation and pays for itself immediately.
+**Two security chains, not one.** Attempting to run `/api/**` and the Vaadin UI through the same `SecurityFilterChain` produced a series of subtle bugs: CSRF redirects on API POSTs, session statelessness leaks, entry-point precedence conflicts. Splitting them is the pattern Vaadin's own docs recommend for hybrid apps. It costs one `@Order` annotation and pays for itself immediately.
 
 **`@PreAuthorize` on services, not on controllers.** The controller layer is thin and easy to refactor; the service layer is where invariants live. Putting authorization next to the invariant means a URL re-route can't accidentally expose a protected operation.
 
@@ -309,7 +309,7 @@ GitHub Actions runs on every push:
 
 - **512 MB container.** Render's free tier caps at 512 MB. JVM flags (`-XX:MaxRAMPercentage=50`, `-XX:+UseSerialGC`, `-XX:TieredStopAtLevel=1`) keep the process comfortably under that.
 - **Free tier cold starts.** The service sleeps after 15 minutes of inactivity. UptimeRobot pings `/actuator/health` every 5 minutes to keep it warm.
-- **Neon free tier.** Auto-suspends after 5 minutes idle, 100 compute-hours per month. Wakes on next query. Persistent storage survives Render redeploys — the app's data does not reset when the container restarts.
+- **Neon free tier.** Auto-suspends after 5 minutes idle, 100 compute-hours per month. Wakes on next query. Persistent storage survives Render redeploys: the app's data does not reset when the container restarts.
 
 ---
 
