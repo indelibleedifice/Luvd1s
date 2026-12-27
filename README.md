@@ -247,7 +247,7 @@ curl -s -X POST -H "Authorization: Bearer $KEY" \
 Prerequisites: Java 21, Docker (for the integration tests' Postgres container).
 
 ```bash
-git clone https://github.com/correspondenceadg-cmyk/Luvd1s.git
+git clone https://github.com/indelibleedifice/Luvd1s.git
 cd Luvd1s
 ./mvnw spring-boot:run
 ```
@@ -317,7 +317,7 @@ GitHub Actions runs on every push:
 
 
 
-[![Architecture diagram of correspondenceadg-cmyk/luvd1s](https://gitdiagram.com/correspondenceadg-cmyk/luvd1s/diagram.png)](https://gitdiagram.com/correspondenceadg-cmyk/luvd1s?utm_source=readme&utm_medium=picture)
+[![Architecture diagram of indelibleedifice/luvd1s](https://gitdiagram.com/indelibleedifice/luvd1s/diagram.png)](https://gitdiagram.com/indelibleedifice/luvd1s?utm_source=readme&utm_medium=picture)
 
 
 
@@ -330,4 +330,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-[correspondenceadg-cmyk](https://github.com/correspondenceadg-cmyk)
+[indelibleedifice](https://github.com/indelibleedifice)
