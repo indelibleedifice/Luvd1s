@@ -31,7 +31,7 @@
 		<vaadin.version>25.3.3</vaadin.version>
 		<vaadin.productionMode>true</vaadin.productionMode>
 		<testcontainers.version>2.0.3</testcontainers.version>
-		<tomcat.version>11.0.26</tomcat.version>
+		<tomcat.version>11.0.29</tomcat.version>
 	</properties>
 	<dependencies>
 		<dependency>
